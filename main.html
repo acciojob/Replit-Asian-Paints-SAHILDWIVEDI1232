@@ -1,16 +1,94 @@
+
 <!DOCTYPE html>
-
-<html>
-
+<html lang="en">
 <head>
-	<link rel="stylesheet" href="styles.css">
+<meta charset="UTF-8">
+<title>Asian Paints Grid</title>
+
+<style>
+    #grid-container {
+        display: grid;
+        grid-template-columns: repeat(3, 80px);
+        grid-gap: 10px;
+        width: fit-content;
+        margin-bottom: 20px;
+    }
+
+    .grid-item {
+        width: 80px;
+        height: 80px;
+        border: 1px solid black;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        font-size: 24px;
+        background-color: transparent;
+        cursor: pointer;
+    }
+
+    input, button {
+        margin: 5px;
+        padding: 5px;
+    }
+</style>
 </head>
 
 <body>
-	<!-- the entire body must be written by student -->
-    <script type="text/javascript" src="./script.js">
+
+<h2>Asian Paints Grid Color Changer</h2>
+
+<!-- GRID -->
+<div id="grid-container">
+    <!-- 9 Grid Items -->
+    <div class="grid-item" id="1">1</div>
+    <div class="grid-item" id="2">2</div>
+    <div class="grid-item" id="3">3</div>
+    <div class="grid-item" id="4">4</div>
+    <div class="grid-item" id="5">5</div>
+    <div class="grid-item" id="6">6</div>
+    <div class="grid-item" id="7">7</div>
+    <div class="grid-item" id="8">8</div>
+    <div class="grid-item" id="9">9</div>
+</div>
+
+<!-- Inputs -->
+<label>Block ID: </label>
+<input type="number" id="block_id" min="1" max="9">
+
+<label>Color: </label>
+<input type="text" id="colour_id" placeholder="e.g., red or #ff0000">
+
+<br>
+
+<button id="change_button">Change Color</button>
+<button id="Reset">Reset</button>
+
+<script>
+// Function to clear all grid background colors
+function resetColors() {
+    const items = document.querySelectorAll('.grid-item');
+    items.forEach(item => item.style.backgroundColor = "transparent");
+}
+
+// Change Button Logic
+document.getElementById("change_button").addEventListener("click", () => {
+    const blockID = document.getElementById("block_id").value;
+    const color = document.getElementById("colour_id").value;
+
+    if (!blockID || blockID < 1 || blockID > 9) {
+        alert("Please enter a valid block ID between 1 and 9.");
+        return;
+    }
+
+    resetColors();  // reset all first
+
+    const block = document.getElementById(blockID);
+    block.style.backgroundColor = color;  // apply new color
+});
+
+// Reset Button Logic
+document.getElementById("Reset").addEventListener("click", resetColors);
 </script>
 
 </body>
-
 </html>
